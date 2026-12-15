@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas in Russia ❄️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --navy: #14283b;
+    --green: #205b49;
+    --red: #bd4d50;
+    --cream: #f8f5ed;
+    --gold: #e7bd72;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--navy);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+    color: white;
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.counter {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #ddd;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ffffff20;
+    z-index: 30;
+}
+
+.progress-bar {
+    width: 16.66%;
+    height: 100%;
+    background: var(--gold);
+    transition: width .5s;
+}
+
+.presentation {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    padding: 100px 9% 95px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(35px);
+    transition: .45s ease;
+    overflow-y: auto;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.slide:nth-child(even) {
+    background: #edf1e9;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.05;
+}
+
+h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.7;
+    color: #52616a;
+}
+
+.subtitle {
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.red {
+    color: var(--red);
+}
+
+.green {
+    color: var(--green);
+}
+
+/* Slide 1 */
+
+#slide1 {
+    background: var(--navy);
+    color: white;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero p {
+    color: #d3dce2;
+    max-width: 550px;
+}
+
+.flag {
+    display: flex;
+    flex-direction: column;
+    width: 190px;
+    height: 125px;
+    margin: 0 auto 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #0005;
+}
+
+.flag div {
+    flex: 1;
+}
+
+.white-flag { background: white; }
+.blue-flag { background: #0039a6; }
+.red-flag { background: #d52b1e; }
+
+.flag-side {
+    text-align: center;
+}
+
+.flag-side p {
+    font-size: 14px;
+}
+
+.flag-side .big-icon {
+    font-size: 95px;
+    margin-bottom: 20px;
+}
+
+.info-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.tag {
+    padding: 9px 16px;
+    background: #ffffff15;
+    border: 1px solid #ffffff35;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #172b3b0d;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #172b3b18;
+}
+
+.card .emoji {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 17px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.number {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Food */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px #0000000c;
+}
+
+.food-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.food-content {
+    padding: 22px;
+}
+
+.food-content p {
+    font-size: 14px;
+}
+
+/* Vocabulary */
+
+.words {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.word {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px #0000000a;
+}
+
+.word .emoji {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.word strong {
+    display: block;
+    font-size: 15px;
+}
+
+.word small {
+    color: #87918d;
+    font-size: 11px;
+}
+
+/* Facts */
+
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.fact {
+    background: var(--navy);
+    color: white;
+    padding: 28px 22px;
+    border-radius: 18px;
+}
+
+.fact p {
+    color: #d2dce4;
+    font-size: 14px;
+}
+
+.fact .emoji {
+    font-size: 38px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* Wishes */
+
+#slide6 {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    align-items: center;
+}
+
+#slide6 p {
+    color: #d5dfe6;
+}
+
+.wish {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 44px);
+    line-height: 1.4;
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.wish-box {
+    border: 1px solid #ffffff35;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 20px;
+    background: #ffffff0a;
+}
+
+.sources {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #aab9c5;
+}
+
+.sources a {
+    color: var(--gold);
+}
+
+/* Navigation */
+
+.navigation {
+    position: fixed;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 25;
+}
+
+.nav-btn {
+    background: var(--navy);
+    color: white;
+    border: 1px solid #ffffff40;
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-btn:hover {
+    background: var(--green);
+}
+
+.nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #aeb9b5;
+    transition: .3s;
+}
+
+.dot.active {
+    background: var(--red);
+    width: 23px;
+    border-radius: 10px;
+}
+
+/* Snow */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 10;
+    opacity: .55;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media(max-width: 750px) {
+    .slide {
+        padding: 90px 6% 100px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero .info-tags {
+        justify-content: center;
+    }
+
+    .flag-side {
+        margin-top: 10px;
+    }
+
+    .cards, .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .words {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navigation {
+        gap: 8px;
+    }
+
+    .nav-btn {
+        padding: 10px 14px;
+    }
+
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .dot.active {
+        width: 17px;
+    }
+
+    .slide {
+        justify-content: flex-start;
+        padding-top: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header class="topbar">
+    <div class="logo">CHRISTMAS <span>✦</span> AROUND THE WORLD</div>
+    <div class="counter" id="counter">01 / 06</div>
+</header>
+
+<main class="presentation">
+
+<!-- SLIDE 1 -->
+<section class="slide active" id="slide1">
+
+    <div class="hero">
+        <div>
+            <div class="eyebrow">A winter journey • 01</div>
+
+            <h1>Christmas<br>in <span class="gold">Russia</span></h1>
+
+            <p class="subtitle">
+                Discover the magic of Russian winter celebrations,
+                beautiful traditions and delicious food.
+            </p>
+
+            <div class="info-tags">
+                <span class="tag">❄️ Eastern Europe & Asia</span>
+                <span class="tag">📅 January 7</span>
+                <span class="tag">🌍 Moscow</span>
+            </div>
+        </div>
+
+        <div class="flag-side">
+            <div class="flag">
+                <div class="white-flag"></div>
+                <div class="blue-flag"></div>
+                <div class="red-flag"></div>
+            </div>
+
+            <div class="big-icon">🏰</div>
+            <h3>Welcome to Russia!</h3>
+            <p>
+                Russia is the largest country in the world.
+                It is famous for its snowy winters, rich history
+                and beautiful architecture.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" id="slide2">
+
+    <div class="eyebrow">02 • Discover the customs</div>
+    <h2>Christmas <span class="red">Traditions</span></h2>
+
+    <p>
+        Russian Orthodox Christmas is celebrated on January 7.
+        These are three important traditions.
+    </p>
+
+    <div class="cards">
+
+        <article class="card">
+            <span class="number">TRADITION 01</span>
+            <span class="emoji">⛪</span>
+            <h3>Church Services</h3>
+            <p>
+                Many Orthodox Christians attend special
+                religious services on Christmas Eve and
+                Christmas Day. Families celebrate the birth
+                of Jesus Christ.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">TRADITION 02</span>
+            <span class="emoji">⭐</span>
+            <h3>Christmas Eve Dinner</h3>
+            <p>
+                Traditionally, some families wait for the
+                first star in the sky before eating.
+                They share a special meal called
+                Holy Supper, which can include kutya.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">TRADITION 03</span>
+            <span class="emoji">🎅</span>
+            <h3>Ded Moroz</h3>
+            <p>
+                Ded Moroz means Grandfather Frost.
+                He brings presents during New Year
+                celebrations. His granddaughter,
+                Snegurochka, often accompanies him.
+            </p>
+        </article>
+
+    </div>
+
+    <p style="margin-top:22px;font-size:12px">
+        Note: New Year is often a bigger family celebration
+        than Christmas in Russia.
+    </p>
+
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" id="slide3">
+
+    <div class="eyebrow">03 • Traditional recipes</div>
+    <h2>Christmas <span class="red">Food</span></h2>
+
+    <p>
+        Russian Christmas food includes traditional recipes
+        that families have enjoyed for generations.
+    </p>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <img
+                src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=900"
+                alt="Traditional grain porridge"
+            >
+
+            <div class="food-content">
+                <span class="number">DISH 01</span>
+                <h3>Kutya (Kutia)</h3>
+                <p>
+                    Kutya is a sweet traditional dish made
+                    with wheat or other grains, honey,
+                    poppy seeds and sometimes raisins.
+                    It is traditionally eaten on Christmas Eve.
+                </p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900"
+                alt="Roasted festive meat"
+            >
+
+            <div class="food-content">
+                <span class="number">DISH 02</span>
+                <h3>Roast Goose</h3>
+                <p>
+                    Roast goose is a traditional festive
+                    dish in some Russian Christmas meals.
+                    It can be cooked with apples and
+                    served with vegetables.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" id="slide4">
+
+    <div class="eyebrow">04 • Learn new words</div>
+    <h2>Christmas <span class="red">Vocabulary</span></h2>
+
+    <p>Here are eight useful English words related to Christmas.</p>
+
+    <div class="words">
+
+        <div class="word">
+            <span class="emoji">🎄</span>
+            <strong>Christmas tree</strong>
+            <small>Decorated tree</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">❄️</span>
+            <strong>Snowflake</strong>
+            <small>Ice crystal</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">🎁</span>
+            <strong>Present</strong>
+            <small>A gift</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">🕯️</span>
+            <strong>Candle</strong>
+            <small>A source of light</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">🔔</span>
+            <strong>Bell</strong>
+            <small>A ringing object</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">⭐</span>
+            <strong>Star</strong>
+            <small>Christmas decoration</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">🧣</span>
+            <strong>Scarf</strong>
+            <small>Winter clothing</small>
+        </div>
+
+        <div class="word">
+            <span class="emoji">🎶</span>
+            <strong>Carols</strong>
+            <small>Christmas songs</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" id="slide5">
+
+    <div class="eyebrow">05 • Interesting information</div>
+    <h2>Did You <span class="red">Know?</span></h2>
+
+    <p>Three surprising facts about Christmas in Russia.</p>
+
+    <div class="facts">
+
+        <article class="fact">
+            <span class="emoji">📅</span>
+            <h3>January 7</h3>
+            <p>
+                Many Russian Orthodox Christians celebrate
+                Christmas on January 7 because their Church
+                follows the Julian calendar.
+            </p>
+        </article>
+
+        <article class="fact">
+            <span class="emoji">🎅</span>
+            <h3>Not Santa Claus!</h3>
+            <p>
+                Russia has its own winter character:
+                Ded Moroz. He is usually shown wearing
+                a long winter coat.
+            </p>
+        </article>
+
+        <article class="fact">
+            <span class="emoji">🎆</span>
+            <h3>New Year First</h3>
+            <p>
+                New Year is often more important than
+                Christmas for family celebrations.
+                People decorate trees and exchange presents.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" id="slide6">
+
+    <div class="eyebrow gold">06 • A message from our team</div>
+
+    <div style="font-size:65px;margin-bottom:15px">
+        ❄️ 🎄 ✨
+    </div>
+
+    <h2>Our Christmas <span class="gold">Wishes</span></h2>
+
+    <div class="wish-box">
+        <div class="wish">
+            "May this Christmas bring peace,
+            happiness and hope to every home.
+            May the world shine brighter with
+            kindness and friendship!"
+        </div>
+    </div>
+
+    <p style="margin-top:25px">
+        Merry Christmas and Happy New Year!
+    </p>
+
+    <p class="gold" style="margin-top:12px;font-weight:800">
+        С Рождеством! • Merry Christmas!
+    </p>
+
+    <div class="sources">
+        INFORMATION SOURCES:
+        <br>
+        <a href="https://www.cbr.ru/eng/other/holidays/"
+           target="_blank">Bank of Russia</a> ·
+        <a href="https://russia.rin.ru/guides_e/7193.html"
+           target="_blank">Russian Orthodox Christmas</a> ·
+        <a href="https://www.myrussian.ru/en/russian-language/russian-christmas"
+           target="_blank">My Russian</a>
+    </div>
+
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+<nav class="navigation">
+
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+        ← PREVIOUS
+    </button>
+
+    <div class="dots" id="dots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+        <button class="dot" onclick="goToSlide(2)"></button>
+        <button class="dot" onclick="goToSlide(3)"></button>
+        <button class="dot" onclick="goToSlide(4)"></button>
+        <button class="dot" onclick="goToSlide(5)"></button>
+    </div>
+
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+        NEXT →
+    </button>
+
+</nav>
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+
+const counter = document.getElementById('counter');
+const progressBar = document.getElementById('progressBar');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) return;
+
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+
+    counter.textContent =
+        String(currentSlide + 1).padStart(2, '0') +
+        ' / ' +
+        String(slides.length).padStart(2, '0');
+
+    progressBar.style.width =
+        ((currentSlide + 1) / slides.length * 100) + '%';
+
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === slides.length - 1;
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+}
+
+function goToSlide(index) {
+    showSlide(index);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'ArrowRight') {
+        changeSlide(1);
+    }
+
+    if (event.key === 'ArrowLeft') {
+        changeSlide(-1);
+    }
+
+});
+
+// Create falling snow
+function createSnow() {
+
+    const snow = document.createElement('div');
+
+    snow.className = 'snow';
+    snow.textContent = '❄';
+
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 12 + 8) + 'px';
+    snow.style.animationDuration = (Math.random() * 8 + 7) + 's';
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 16000);
+}
+
+setInterval(createSnow, 500);
+
+showSlide(0);
+
+</script>
+
+</body>
+</html>
